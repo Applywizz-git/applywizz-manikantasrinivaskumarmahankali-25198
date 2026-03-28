@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 10% 97%;
+    --foreground: 30 10% 10%;
+
+    --card: 40 15% 95%;
+    --card-foreground: 30 10% 10%;
+
+    --popover: 40 15% 95%;
+    --popover-foreground: 30 10% 10%;
+
+    --primary: 42 85% 50%;
+    --primary-foreground: 30 10% 8%;
+
+    --secondary: 38 20% 88%;
+    --secondary-foreground: 30 10% 15%;
+
+    --muted: 40 15% 92%;
+    --muted-foreground: 30 8% 45%;
+
+    --accent: 42 70% 45%;
+    --accent-foreground: 40 10% 97%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 38 18% 85%;
+    --input: 38 18% 85%;
+    --ring: 42 85% 50%;
+
+    --radius: 0.75rem;
+
+    --gold: 42 85% 50%;
+    --gold-light: 42 80% 65%;
+    --gold-dark: 42 90% 38%;
+    --gold-glow: 42 100% 70%;
+    --surface-glass: 40 10% 97% / 0.7;
+    --hero-gradient: linear-gradient(135deg, hsl(30 10% 8%), hsl(30 12% 14%), hsl(42 30% 18%));
+    --gold-gradient: linear-gradient(135deg, hsl(42 85% 50%), hsl(38 90% 55%), hsl(45 80% 60%));
+    --shimmer-gradient: linear-gradient(90deg, transparent, hsl(42 85% 50% / 0.15), transparent);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 42 85% 50%;
+  }
+
+  .dark {
+    --background: 30 12% 7%;
+    --foreground: 40 15% 92%;
+
+    --card: 30 12% 10%;
+    --card-foreground: 40 15% 92%;
+
+    --popover: 30 12% 10%;
+    --popover-foreground: 40 15% 92%;
+
+    --primary: 42 85% 50%;
+    --primary-foreground: 30 10% 8%;
+
+    --secondary: 30 10% 15%;
+    --secondary-foreground: 40 15% 90%;
+
+    --muted: 30 10% 15%;
+    --muted-foreground: 35 10% 55%;
+
+    --accent: 42 70% 45%;
+    --accent-foreground: 40 10% 97%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 10% 18%;
+    --input: 30 10% 18%;
+    --ring: 42 85% 50%;
+
+    --gold: 42 85% 50%;
+    --gold-light: 42 80% 65%;
+    --gold-dark: 42 90% 38%;
+    --gold-glow: 42 100% 70%;
+    --surface-glass: 30 12% 10% / 0.7;
+    --hero-gradient: linear-gradient(135deg, hsl(30 10% 4%), hsl(30 12% 8%), hsl(42 20% 10%));
+    --gold-gradient: linear-gradient(135deg, hsl(42 85% 50%), hsl(38 90% 55%), hsl(45 80% 60%));
+    --shimmer-gradient: linear-gradient(90deg, transparent, hsl(42 85% 50% / 0.2), transparent);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 42 85% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 42 85% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/70 backdrop-blur-xl border border-border/50;
+  }
+  .glass-strong {
+    @apply bg-card/85 backdrop-blur-2xl border border-border/60;
+  }
+  .gold-text {
+    @apply text-transparent bg-clip-text;
+    background-image: var(--gold-gradient);
+  }
+  .gold-glow {
+    box-shadow: 0 0 30px hsl(42 85% 50% / 0.3), 0 0 60px hsl(42 85% 50% / 0.1);
+  }
+  .gold-border {
+    border-color: hsl(42 85% 50% / 0.3);
+  }
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--shimmer-gradient);
+    animation: shimmer 2.5s infinite;
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  .hero-bg {
+    background: var(--hero-gradient);
+  }
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8;
+  }
+}
